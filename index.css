@@ -1,0 +1,321 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  line-height: 1.6;
+  color: #fff;
+  background: linear-gradient(135deg, #1a1a1a, #333) fixed;
+  background-size: cover;
+  background-attachment: fixed;
+  scroll-behavior: smooth;
+  text-align: center;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  animation: slideDown 1s ease;
+}
+
+/* Logo */
+header h1 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #e67e22;
+  cursor: pointer;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px #e67e22, 0 0 10px #ff9800; }
+  to { text-shadow: 0 0 15px #ffb74d, 0 0 30px #e67e22; }
+}
+
+/* Navigation */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin: 8px 15px;
+  font-weight: 500;
+  font-size: 16px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+nav a::before {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -6px;
+  left: 0;
+  background: #e67e22;
+  transition: 0.4s ease;
+}
+
+nav a:hover {
+  color: #e67e22;
+  transform: scale(1.05);
+}
+
+nav a:hover::before {
+  width: 100%;
+}
+
+/* Hero Section */
+.hero {
+  min-height: 90vh;
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+              url('clothing1.jpg') no-repeat center/cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  animation: fadeIn 2s ease;
+}
+
+.hero h2 {
+  font-size: 42px;
+  margin-bottom: 15px;
+  animation: fadeUp 1.5s ease;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 25px;
+  animation: fadeUp 2s ease;
+}
+
+.hero button {
+  padding: 12px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  background: #e67e22;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+  animation: bounceIn 2s ease;
+}
+
+.hero button:hover {
+  background: #d35400;
+  transform: scale(1.1);
+}
+
+/* Sections */
+section {
+  padding: 50px 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Collections */
+.collections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.collections div {
+  background: rgba(255,255,255,0.05);
+  padding: 20px;
+  border-radius: 12px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.collections div:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+.collections img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+/* Products */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.products div {
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 15px;
+  background: rgba(255,255,255,0.05);
+  transition: transform 0.4s ease;
+}
+
+.products div:hover {
+  transform: scale(1.05);
+}
+
+.products img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.products button {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #e67e22;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.products button:hover {
+  background: #d35400;
+  transform: scale(1.1);
+}
+
+/* Footer */
+footer {
+  background: rgba(0,0,0,0.85);
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+@keyframes fadeUp {
+  from {opacity: 0; transform: translateY(30px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes slideDown {
+  from {transform: translateY(-100%); opacity: 0;}
+  to {transform: translateY(0); opacity: 1;}
+}
+
+@keyframes bounceIn {
+  0% {transform: scale(0.5); opacity: 0;}
+  60% {transform: scale(1.1); opacity: 1;}
+  100% {transform: scale(1);}
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+    padding: 15px 20px;
+  }
+  nav {
+    margin-top: 10px;
+  }
+  .hero h2 {
+    font-size: 32px;
+  }
+  .hero p {
+    font-size: 16px;
+  }
+  .hero button {
+    font-size: 16px;
+    padding: 10px 25px;
+  }
+  section {
+    padding: 40px 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 22px;
+  }
+  nav a {
+    margin: 5px 10px;
+    font-size: 14px;
+  }
+  .hero h2 {
+    font-size: 26px;
+  }
+  .hero p {
+    font-size: 14px;
+  }
+  .hero button {
+    font-size: 14px;
+    padding: 8px 20px;
+  }
+}
+
+/* add to card section styling  */
+
+/* Thank You Page */
+.thankyou-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)),
+              url('clothing1.jpg') no-repeat center/cover;
+  color: #fff;
+  padding: 20px;
+  animation: fadeIn 1.5s ease;
+}
+
+.thankyou-container h1 {
+  font-size: 48px;
+  color: #e67e22;
+  margin-bottom: 20px;
+  animation: bounceIn 1.8s ease;
+}
+
+.thankyou-container p {
+  font-size: 20px;
+  margin-bottom: 30px;
+  animation: fadeUp 2s ease;
+}
+
+.thankyou-container button {
+  padding: 12px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  background: #e67e22;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.thankyou-container button:hover {
+  background: #d35400;
+  transform: scale(1.1);
+}
